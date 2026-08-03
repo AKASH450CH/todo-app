@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+{% block title %}Task{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+<link rel="stylesheet" href="style2.css">
+<div class="task-box">
+  <h2>Your Tasks</h2>
+  <form action="{{ url_for('tasks.add_task') }}" method="POST">
+    <div class="form_group">
+      <input type="text" name="title" placeholder="Enter a new task..." required>
+      <button type="submit" class="btn">Add Task</button>
+    </div>
+  </form>
+  <hr>
+  <form action="{{ url_for('tasks.clear_tasks') }}" method="POST">
+    <button type="submit" class="btn btn_clear">Clear All Tasks</button>
+  </form>
+  <br>
+  <table class="task_table">
+    <thead>
+      <tr>
+       <th>TASK</th>
+       <th>Status</th>
+        <th>Change</th>
+        </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ task.title }}</td>
+        <td>
+        <span class="badge badge-{{ task.status|lower }}">{{ task.status }}</span>
+        </td>
+        <td>
+          <form action="{{ url_for('tasks.toggle_status', task_id=task.id) }}" method="POST">
+            <button class="btn_small" type="submit">Next</button>
+          </form>
+
+        </td>
+      
+        
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+</div>
+
+{% endblock %}
